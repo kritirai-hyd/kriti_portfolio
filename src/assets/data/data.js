@@ -1,16 +1,22 @@
-
-import b from '../../assets/images/web-application-development-services.webp';
+import a from "../../assets/images/build-scalable-full-stack-web-application.png";
+import b from "../../assets/images/improve-website-performance.png";
+import c from "../../assets/images/full-stack-common.png";
+import d from "../../assets/images/production.png";
+import e from "../../assets/images/build-admin.png";
+import f from "../../assets/images/jwt.png";
+import g from "../../assets/images/web-application.png";
+import h from "../../assets/images/design-rest-api.png";
 const data = [
 
 {
-  id: 8,
+  id:1,
   top: "Full Stack Development",
   title: "How to Build a Scalable Full-Stack Web Application Using Next.js, Node.js and PostgreSQL",
   category: "Full Stack Development",
   slug: "build-scalable-full-stack-web-application",
   description:
     "Learn how to build a scalable full-stack web application using Next.js, React.js, Node.js, Express.js, PostgreSQL, and Prisma ORM. Explore project architecture, database design, REST APIs, authentication, security, and deployment.",
-  image: b,
+  image: a,
   alt: "Full stack web application architecture using Next.js, Node.js, Express.js, and PostgreSQL",
   intro: [
     {
@@ -26,49 +32,43 @@ const data = [
   sections: [
     {
       id: "what-is-scalable-full-stack-application",
-      title: "What Is a Scalable Full-Stack Web Application?",
+      title: " Understanding the Architecture Before Writing Code",
       paragraphs: [
         {
-          html: "A <strong>full-stack web application</strong> includes frontend functionality, backend services, and database operations. The frontend provides the interface that users interact with, the backend processes application requests, and the database stores information."
+          html: "Before starting development, I always recommend understanding the complete application architecture.Imagine we are building an employee management system. It needs user registration, login, employee management, department management, role-based permissions, and reporting.Instead of implementing everything in one place, I divide the application into three primary layers:"
         },
         {
-          html: "Scalability refers to an application's ability to handle increasing workloads without experiencing major performance or reliability problems."
+          html: "<strong>Frontend:</strong> This is where users interact with the application. It contains pages, forms, dashboards, tables, navigation, and reusable UI components."
         },
         {
-          html: "For example, an employee management system may initially support a small team. As the business grows, it may need to manage thousands of employees, multiple departments, different user roles, reports, and administrative operations."
+          html: "<strong>Backend:</strong> This handles application logic, API requests, authentication, authorization, validation, and communication with the database."
         },
         {
-          html: "A scalable architecture makes it easier to expand application functionality, optimize database queries, improve server capacity, and maintain the codebase as requirements change."
+          html: "<strong>Database:</strong> The database stores app data like users, roles, employees, departments, and business records. When a user acts in Next.js, it sends an HTTP request to Express.js, which runs middleware, passes the request to a controller, calls a service layer, and uses Prisma ORM to query PostgreSQL. "
         }
       ]
     },
     {
-      id: "technology-stack",
-      title: "Choose the Right Technology Stack",
-      paragraphs: [
-        "Before starting development, select technologies that match your application requirements.",
-        {
-          html: "<strong>Next.js:</strong> A React framework for developing modern web applications with routing, rendering, data fetching, and optimization features."
-        },
-        {
-          html: "<strong>React.js:</strong> A JavaScript library for building reusable frontend components, interactive forms, dashboards, and user interfaces."
-        },
-        {
-          html: "<strong>Node.js:</strong> A JavaScript runtime that allows developers to execute JavaScript on the server and build backend services."
-        },
-        {
-          html: "<strong>Express.js:</strong> A backend framework for creating REST APIs, managing routes, handling middleware, and processing application requests."
-        },
-        {
-          html: "<strong>PostgreSQL:</strong> A relational database for storing structured information, managing relationships, and executing SQL queries."
-        },
-        {
-          html: "<strong>Prisma ORM:</strong> A database toolkit that simplifies database queries, schema management, and migrations."
-        },
-        {
-          html: "<strong>Git and GitHub:</strong> Tools for source control, project collaboration, and managing application code."
-        }
-      ]
+ id: "technology-stack",
+  title: "Selecting the Right Technology Stack",
+  paragraphs: [
+    "Once the architecture is clear, select technologies that provide flexibility, maintainability, and a strong developer experience.",
+    {
+      html: "<strong>Next.js and React.js:</strong> React builds reusable UI components—such as login forms, dashboards, employee tables, modals, and navigation menus—while Next.js adds routing, server-side rendering, static generation, and app-level optimization."
+    },
+    {
+      html: "<strong>Node.js and Express.js:</strong> Node.js runs JavaScript on the server, and Express.js structures backend REST APIs cleanly into routes, controllers, middleware, and services across modules."
+    },
+    {
+      html: "<strong>PostgreSQL:</strong> A relational database suited for structured data, relationships, and reliable transactions—such as tables for users, roles, departments, companies, and employee records."
+    },
+    {
+      html: "<strong>Prisma ORM:</strong> Simplifies schema modeling, migrations, and JavaScript queries via Prisma Client while still supporting raw SQL when needed."
+    },
+    {
+      html: "<strong>Git and GitHub:</strong> Track code changes with Git and use GitHub for repositories, code reviews, team collaboration, and project history."
+    }
+  ]
     },
     {
       id: "application-architecture",
@@ -94,273 +94,144 @@ const data = [
         }
       ]
     },
+   {
+id: "project-structure",
+  title: "Organizing the Project Structure",
+  paragraphs: [
+    "Avoid putting everything inside a single file—as a full-stack application grows, separating frontend and backend folders makes debugging and adding features much easier.",
     {
-      id: "project-setup",
-      title: "Step 1: Set Up Your Full-Stack Development Project",
-      paragraphs: [
-        "Start by creating separate frontend and backend projects or organizing both applications inside a monorepo.",
-        {
-          html: "<strong>Frontend Setup:</strong> Create a Next.js application and configure its routing, reusable components, global styles, and environment variables."
-        },
-        {
-          html: "<strong>Backend Setup:</strong> Initialize a Node.js project, install Express.js, and organize routes, controllers, services, middleware, and configuration files."
-        },
-        {
-          html: "<strong>Development Dependencies:</strong> Consider using Nodemon for backend development, Zod for validation, and Prisma for database access."
-        },
-        {
-          html: "<strong>Environment Configuration:</strong> Store database URLs, application secrets, API configuration, and other sensitive settings in environment variables."
-        },
-        "Use Git from the beginning so that changes can be tracked and development work can be managed safely."
-      ]
+      html: "<strong>Frontend Folder (<code>frontend/src</code>):</strong> Organizes <code>app/</code>, <code>components/</code>, <code>hooks/</code>, <code>services/</code>, <code>styles/</code>, and <code>utils/</code> so UI code and API calls stay modular."
     },
     {
-      id: "database-design",
-      title: "Step 2: Design Your PostgreSQL Database",
-      paragraphs: [
-        {
-          html: "Database design is one of the most important parts of a scalable application. A well-designed database helps maintain data consistency, reduce unnecessary duplication, and support efficient queries."
-        },
-        {
-          html: "<strong>Identify Application Entities:</strong> Determine which records your application needs, such as users, roles, companies, departments, products, and orders."
-        },
-        {
-          html: "<strong>Create Relationships:</strong> Use primary keys and foreign keys to connect related tables. Understand one-to-one, one-to-many, and many-to-many relationships."
-        },
-        {
-          html: "<strong>Use Appropriate Data Types:</strong> Select suitable PostgreSQL data types for IDs, names, timestamps, monetary values, and status fields."
-        },
-        {
-          html: "<strong>Add Database Constraints:</strong> Use NOT NULL, UNIQUE, CHECK, and foreign key constraints to maintain data integrity."
-        },
-        {
-          html: "<strong>Optimize Database Queries:</strong> Add indexes to frequently searched columns and analyze queries that retrieve large amounts of information."
-        },
-        {
-          html: "Use Prisma ORM to define database models, manage migrations, and interact with PostgreSQL from your Node.js application."
-        }
-      ]
+      html: "<strong>Backend Folder (<code>backend/src</code>):</strong> Separates <code>routes/</code> (API endpoints), <code>controllers/</code> (request and response handling), <code>services/</code> (reusable business logic), <code>middleware/</code> (auth, permissions, validation, and errors), <code>config/</code>, and <code>validators/</code>."
     },
     {
-      id: "backend-api",
-      title: "Step 3: Build Backend REST APIs Using Node.js and Express.js",
-      paragraphs: [
-        {
-          html: "The backend connects the frontend application with business logic and database operations. Express.js provides a straightforward way to create API endpoints and organize backend functionality."
-        },
-        {
-          html: "<strong>Routes:</strong> Define endpoints for registration, login, user management, product management, and other application operations."
-        },
-        {
-          html: "<strong>Controllers:</strong> Receive requests, coordinate application operations, and return appropriate responses."
-        },
-        {
-          html: "<strong>Services:</strong> Keep reusable business logic separate from request-handling code."
-        },
-        {
-          html: "<strong>Middleware:</strong> Handle authentication, request validation, logging, rate limiting, and error processing."
-        },
-        {
-          html: "<strong>HTTP Methods:</strong> Use GET, POST, PUT, PATCH, and DELETE appropriately for different API operations."
-        },
-        {
-          html: "Return consistent JSON responses and suitable HTTP status codes so the frontend can handle successful requests and errors correctly."
-        }
-      ]
+      html: "<strong>Database &amp; Environment (<code>backend/prisma</code> &amp; <code>.env</code>):</strong> Keeps Prisma schemas and migrations in <code>schema.prisma</code> alongside environment configuration and a root <code>README.md</code>."
     },
-    {
-      id: "frontend-development",
-      title: "Step 4: Develop the Frontend Using Next.js and React.js",
-      paragraphs: [
-        {
-          html: "The frontend provides the visual experience of your application. Use Next.js and React.js to create reusable components and organize pages according to application functionality."
-        },
-        {
-          html: "<strong>Page Development:</strong> Create login pages, registration pages, dashboards, user profiles, settings, and management screens."
-        },
-        {
-          html: "<strong>Reusable Components:</strong> Build common elements such as buttons, input fields, tables, modals, navigation menus, and cards."
-        },
-        {
-          html: "<strong>Form Handling:</strong> Implement form validation, error messages, loading states, and successful submission feedback."
-        },
-        {
-          html: "<strong>API Integration:</strong> Connect frontend pages to backend endpoints using Fetch API or Axios."
-        },
-        {
-          html: "<strong>Responsive Design:</strong> Make sure the application works properly on mobile phones, tablets, laptops, and desktop screens."
-        },
-        {
-          html: "Organize frontend code into reusable components and avoid putting all application functionality inside one large page component."
-        }
-      ]
-    },
-    {
-      id: "authentication",
-      title: "Step 5: Implement User Authentication and Authorization",
-      paragraphs: [
-        {
-          html: "Most business applications require user accounts and permission management. Authentication verifies user identity, while authorization determines which resources and operations users can access."
-        },
-        {
-          html: "<strong>User Registration:</strong> Collect user information, validate incoming data, hash passwords, and save account details in PostgreSQL."
-        },
-        {
-          html: "<strong>User Login:</strong> Verify credentials and create a secure authenticated session or token."
-        },
-        {
-          html: "<strong>Secure Cookies:</strong> Configure HTTP-only cookies and appropriate Secure and SameSite attributes when using cookie-based authentication."
-        },
-        {
-          html: "<strong>Role-Based Access:</strong> Create roles such as administrator, manager, and employee with clearly defined permissions."
-        },
-        {
-          html: "<strong>Protected APIs:</strong> Verify authentication and permissions before allowing users to access sensitive endpoints."
-        }
-      ]
-    },
-    {
-      id: "performance-scalability",
-      title: "Step 6: Improve Application Performance and Scalability",
-      paragraphs: [
-        "A scalable application should provide a reliable experience even as users, records, and requests increase.",
-        {
-          html: "<strong>Database Optimization:</strong> Use indexes, efficient joins, pagination, connection pooling, and query optimization."
-        },
-        {
-          html: "<strong>Frontend Optimization:</strong> Optimize images, reduce unnecessary rendering, split large components, and load resources efficiently."
-        },
-        {
-          html: "<strong>Caching:</strong> Cache suitable frequently requested information to reduce repeated database and server operations."
-        },
-        {
-          html: "<strong>API Optimization:</strong> Return only the required information, implement pagination, and avoid unnecessary API requests."
-        },
-        {
-          html: "<strong>Background Processing:</strong> Move suitable time-consuming tasks, such as email notifications and report generation, into background jobs."
-        },
-        {
-          html: "<strong>Monitoring:</strong> Track application errors, response times, database performance, and server resource usage."
-        }
-      ]
-    },
-    {
-      id: "testing",
-      title: "Step 7: Test Your Full-Stack Application",
-      paragraphs: [
-        {
-          html: "Testing helps identify problems before an application is released to production. Test frontend components, backend APIs, database operations, and complete user workflows."
-        },
-        {
-          html: "<strong>Frontend Testing:</strong> Verify forms, navigation, responsive layouts, component behavior, and user interactions."
-        },
-        {
-          html: "<strong>Backend Testing:</strong> Test API endpoints, authentication, validation, authorization, and error handling."
-        },
-        {
-          html: "<strong>Database Testing:</strong> Check relationships, constraints, migrations, and data consistency."
-        },
-        {
-          html: "<strong>Integration Testing:</strong> Verify that the frontend, backend, and database communicate correctly."
-        },
-        {
-          html: "<strong>Load Testing:</strong> Evaluate how the application performs under different request volumes."
-        }
-      ]
-    },
-    {
-      id: "deployment",
-      title: "Step 8: Deploy Your Application to Production",
-      paragraphs: [
-        {
-          html: "After development and testing, deploy your application to production. Configure the frontend, backend, database, domain, and SSL settings."
-        },
-        {
-          html: "<strong>Frontend Hosting:</strong> Deploy the Next.js application using a compatible hosting platform."
-        },
-        {
-          html: "<strong>Backend Hosting:</strong> Host the Node.js and Express application on a suitable server or cloud platform."
-        },
-        {
-          html: "<strong>Database Hosting:</strong> Configure a production PostgreSQL database and secure database credentials."
-        },
-        {
-          html: "<strong>Domain Configuration:</strong> Connect your domain, configure DNS records, and enable HTTPS."
-        },
-        {
-          html: "<strong>Production Monitoring:</strong> Configure logs, backups, error monitoring, and application health checks."
-        }
-      ]
-    },
-    {
-      id: "common-development-mistakes",
-      title: "Common Mistakes to Avoid When Building Scalable Applications",
-      paragraphs: [
-        {
-          html: "<strong>Poor Database Design:</strong> Incorrect relationships and missing indexes can create data consistency and performance problems."
-        },
-        {
-          html: "<strong>Unorganized Backend Code:</strong> Mixing routes, business logic, and database operations makes maintenance difficult."
-        },
-        {
-          html: "<strong>Insufficient Security:</strong> Ignoring authentication, authorization, validation, and secure configuration can expose sensitive information."
-        },
-        {
-          html: "<strong>Missing Error Handling:</strong> Applications should handle unexpected requests, database failures, and server errors gracefully."
-        },
-        {
-          html: "<strong>Ignoring Testing:</strong> Releasing untested functionality can introduce bugs and reliability problems."
-        },
-        {
-          html: "<strong>Premature Complexity:</strong> Avoid introducing unnecessary infrastructure before understanding actual application requirements."
-        }
-      ]
-    },
-    {
-      id: "conclusion",
-      title: "Conclusion",
-      paragraphs: [
-        {
-          html: "Building a <strong>scalable full-stack web application using Next.js, Node.js, and PostgreSQL</strong> requires a clear architecture, reliable database design, secure backend services, and an optimized frontend."
-        },
-        {
-          html: "Start with a well-defined project structure, build reusable components, develop REST APIs, connect PostgreSQL, and implement authentication and authorization. Then focus on testing, performance optimization, and production deployment."
-        },
-        {
-          html: "As your application grows, continuously review database performance, server resources, security, and code quality. These practices help you develop reliable applications that can support changing business requirements."
-        },
-        {
-          html: "Explore more <a href='/projects'>full-stack development projects</a> and <a href='/blogs'>web development guides</a> to improve your practical software engineering skills."
-        }
-      ]
-    }
-  ],
-  quote:
-    "Scalable applications are not built by choosing more technologies. They are built through good architecture, reliable data management, and thoughtful engineering.",
-  conclusion: [
-    {
-      html: "Master the connection between frontend, backend, and databases. Build complete applications, test them properly, and keep improving their architecture as your development experience grows."
-    }
-  ],
-  tags: [
-    "scalable full stack web application",
-    "full stack web development",
-    "Next.js development",
-    "Node.js backend development",
-    "Express.js REST API",
-    "PostgreSQL database",
-    "Prisma ORM tutorial",
-    "React.js application development",
-    "full stack application architecture",
-    "scalable web application development",
-    "database design",
-    "REST API development",
-    "web application authentication",
-    "full stack project tutorial",
-    "production web application",
-    "modern web development"
+    "Clear folder boundaries help you locate functionality fast and keep the codebase maintainable as modules scale."
   ]
+   },
+    {
+   id: "database-design",
+  title: "Designing the Database with PostgreSQL and Prisma",
+  paragraphs: [
+    "Strong database design keeps data consistent, reduces duplication, and supports fast queries as an application scales.",
+    {
+      html: "<strong>Entities &amp; Relationships:</strong> Map core entities—such as users, roles, employees, departments, companies, and locations—and connect them with primary and foreign keys across one-to-one, one-to-many, and many-to-many relations."
+    },
+    {
+      html: "<strong>Prisma Schema &amp; Migrations:</strong> Define models in <code>schema.prisma</code> (such as a <code>User</code> model with <code>id</code>, <code>name</code>, unique <code>email</code>, <code>password</code>, and timestamps), run <code>npx prisma migrate dev --name create_user</code> and <code>npx prisma generate</code>, and use Prisma Client inside backend services for CRUD operations."
+    },
+    {
+      html: "<strong>Integrity &amp; Performance:</strong> Use appropriate data types, unique constraints, foreign keys, transactions, and indexes on frequently queried columns to protect data integrity and query speed."
+    }
+  ]
+    },
+    {
+   id: "backend-api",
+  title: "Building REST APIs with Node.js and Express.js",
+  paragraphs: [
+    "Keep routes, middleware, controllers, and business logic cleanly separated so backend APIs stay modular, testable, and consistent.",
+    {
+      html: "<strong>Request Flow (<code>Route → Middleware → Controller → Service → Prisma → PostgreSQL</code>):</strong> Routes define endpoints (like <code>router.post(\"/register\", registerUser)</code>), middleware handles auth, validation, and errors, controllers manage HTTP requests and JSON responses, and services encapsulate business rules and Prisma queries."
+    },
+    {
+      html: "<strong>Controller &amp; Service Separation:</strong> Controllers stay thin—passing data to services (such as <code>authService.register(req.body)</code>) and returning clear status codes and JSON payloads—while services handle validation, password hashing, duplicate checks, and database writes."
+    },
+    {
+      html: "<strong>Centralized Error Handling:</strong> Forward errors via <code>next(error)</code> to a central error middleware so unexpected failures are handled uniformly across every endpoint."
+    }
+  ]
+    },
+    {
+ id: "frontend-development",
+  title: "Developing the Frontend Using Next.js and React.js",
+  paragraphs: [
+    "A strong frontend combines clean layout and responsive design with clear UI states and reliable API integration.",
+    {
+      html: "<strong>Pages &amp; Reusable Components:</strong> Build core pages—such as login, registration, dashboard overview, user/employee/department management, profile settings, and reports—backed by reusable UI elements like buttons, inputs, dropdowns, tables, modals, and cards."
+    },
+    {
+      html: "<strong>API Integration:</strong> Connect pages to backend endpoints using Fetch API or Axios (including options like <code>credentials: \"include\"</code> when sending cookies/auth sessions) and parse JSON responses cleanly."
+    },
+    {
+      html: "<strong>State &amp; Responsive Feedback:</strong> Handle loading states, form validation errors, empty results, and success feedback consistently across mobile, tablet, and desktop screens."
+    }
+  ]
+    },
+{
+    id: "authentication",
+    title: "Implementing Authentication and Role-Based Authorization",
+    paragraphs: [
+      "Authentication verifies who the user is, while authorization controls what actions and data they can access.",
+      {
+        html: "<strong>Auth Flow &amp; Cookies:</strong> Validate credentials on the backend, compare passwords against stored hashes, issue a session or token, send it via HTTP-only cookies with proper <code>Secure</code> and <code>SameSite</code> attributes, and enforce checks with auth/permission middleware on protected APIs."
+      },
+      {
+        html: "<strong>Role-Based Access:</strong> Define clear roles—such as Admin (users, settings, app data), Manager (teams and reports), and Employee (permitted personal and org data)—and verify permissions on every sensitive route."
+      }
+    ]
+  },
+  {
+    id: "performance-scalability",
+    title: "Improving Application Performance",
+    paragraphs: [
+      "Design for performance early so the app stays responsive as data, users, and traffic grow.",
+      {
+        html: "<strong>Database &amp; Backend:</strong> Add indexes to searched columns, optimize joins/filters, paginate large datasets, pool connections, keep payloads lightweight, cache repeated reads, and move emails or heavy reports to background jobs."
+      },
+      {
+        html: "<strong>Frontend &amp; Monitoring:</strong> Reuse components, avoid unnecessary re-renders, optimize assets and Next.js rendering strategies, and monitor errors, latency, and database load."
+      }
+    ]
+  },
+  {
+    id: "testing",
+    title: "Testing the Application Before Production",
+    paragraphs: [
+      "Working locally is not enough—test both happy paths and failure cases across every layer before release.",
+      {
+        html: "<strong>Test Coverage:</strong> Run frontend tests (components, forms, navigation, validation, responsive layouts), backend tests (endpoints, auth, permissions, validation, errors), database tests (relations, constraints, migrations, transactions), integration tests, and load tests."
+      }
+    ]
+  },
+  {
+    id: "deployment",
+    title: "Deploying the Application to Production",
+    paragraphs: [
+      "Treat production deployment as its own engineering step with dedicated configuration, security, and observability.",
+      {
+        html: "<strong>Release &amp; Ops Checklist:</strong> Set production environment variables (never committing secrets to GitHub), deploy Next.js, Express, and PostgreSQL, configure DNS/HTTPS and CORS origins, run migrations, schedule backups, and enable logging and error monitoring."
+      }
+    ]
+  },
+  {
+    id: "common-development-mistakes",
+    title: "Common Development Mistakes to Avoid",
+    paragraphs: [
+      "Avoiding foundational pitfalls saves major refactoring later.",
+      {
+        html: "<strong>Architecture &amp; Data:</strong> Do not put everything in one file, ignore database relationships, or add premature complexity before requirements demand it."
+      },
+      {
+        html: "<strong>Security &amp; Reliability:</strong> Always validate inputs on the backend, enforce authorization on APIs (not just UI routes), and handle errors gracefully."
+      }
+    ]
+  },
+  {
+    id: "conclusion",
+    title: "Conclusion",
+    paragraphs: [
+      "Building reliable full-stack apps with Next.js, React.js, Node.js, Express.js, PostgreSQL, and Prisma comes down to clean architecture, solid data modeling, and consistent engineering habits.",
+      {
+        html: "Focus on connecting frontend, backend, and database cleanly, testing thoroughly, and refining your system as you build real-world projects. Explore more <a href='/projects'>full-stack development projects</a> and <a href='/blogs'>web development guides</a> to keep growing."
+      }
+    ]
+
+
 },
+  ]},
+
 {
   id: 9,
   top: "Website Performance",
@@ -686,10 +557,10 @@ const data = [
   top: "Full Stack Development",
   title: "Common Full-Stack Development Problems and How to Solve Them",
   category: "Full Stack Development",
-  slug: "common-full-stack-development-problems-and-solutions",
+  slug: "common-full-stack-development-problems-solution",
   description:
     "Discover common full-stack development problems and practical solutions. Learn how to fix frontend errors, backend API issues, database problems, authentication failures, CORS errors, performance bottlenecks, and deployment challenges.",
-  image: b,
+  image: c,
   alt: "Full stack development troubleshooting and software debugging illustration",
   intro: [
     {
@@ -978,7 +849,7 @@ const data = [
   slug: "deploy-full-stack-application-to-production",
   description:
     "Learn how to deploy a full-stack web application to production using Next.js, Node.js, Express.js, and PostgreSQL. Understand hosting, domain configuration, environment variables, SSL, database deployment, Docker, and production monitoring.",
-  image: b,
+  image: d,
   alt: "Full stack application deployment and production hosting architecture",
   intro: [
     {
@@ -1313,7 +1184,7 @@ const data = [
   slug: "build-admin-dashboard-react-node-postgresql",
   description:
     "Learn how to build a complete admin dashboard using React.js, Node.js, Express.js, and PostgreSQL. Explore authentication, role management, CRUD operations, analytics, database design, API integration, and dashboard security.",
-  image: b,
+  image: e,
   alt: "Modern full stack admin dashboard development using React Node.js and PostgreSQL",
   intro: [
     {
@@ -1653,7 +1524,7 @@ const data = [
   slug: "secure-authentication-nodejs-jwt-http-only-cookies",
   description:
     "Learn how to implement secure authentication using Node.js, Express.js, JWT, bcrypt, and HTTP-only cookies. Understand registration, login, password hashing, token verification, cookie security, logout, and protected API routes.",
-  image: b,
+  image:f,
   alt: "Secure Node.js authentication architecture using JWT and HTTP-only cookies",
   intro: [
     {

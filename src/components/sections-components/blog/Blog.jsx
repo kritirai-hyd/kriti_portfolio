@@ -6,7 +6,13 @@ import Lightheading from "@/components/shared-components/heading/Lightheading";
 import { Breadcrumb } from "@/components/shared-components/breadcrumb/Breadcrumb";
 import Contact from "@/components/global-components/contact/Contact";
 import a from "../../../assets/images/build-scalable-full-stack-web-application.png";
-import b from "../../../assets/images/web-application-development-services.webp";
+import b from "../../../assets/images/improve-website-performance.png";
+import c from "../../../assets/images/full-stack-common.png";
+import d from "../../../assets/images/production.png";
+import e from "../../../assets/images/build-admin.png";
+import f from "../../../assets/images/jwt.png";
+import g from "../../../assets/images/web-application.png";
+import h from "../../../assets/images/design-rest-api.png";
 
 const styles = stylex.create({
   page: {
@@ -40,9 +46,9 @@ const styles = stylex.create({
     flexDirection: "column",
   },
   image: {
-    objectFit: "cover",
+    objectFit: "contain",
     width: "100%",
-    height: "200px",
+    height: "220px",
     display: "block",
   },
   projectInfo: {
@@ -95,7 +101,7 @@ const blog = [
     title: "Common Full-Stack Development Problems and How to Solve Them",
     category: "full stack development",
     slug: "common-full-stack-development-problems-solutions",
-    src: b,
+    src: c,
     alt: "Full stack developer debugging and solving programming problems",
   },
   {
@@ -103,7 +109,7 @@ const blog = [
     title: "How to Deploy a Full-Stack Application to Production",
     category: "deployment and devops",
     slug: "deploy-full-stack-application-to-production",
-    src: b,
+    src: d,
     alt: "Full stack application production deployment and server configuration",
   },
   {
@@ -111,7 +117,7 @@ const blog = [
     title: "Building an Admin Dashboard with React, Node.js and PostgreSQL",
     category: "full stack project development",
     slug: "build-admin-dashboard-react-nodejs-postgresql",
-    src: b,
+    src:e,
     alt: "Admin dashboard development using React Node.js and PostgreSQL",
   },
   {
@@ -119,7 +125,7 @@ const blog = [
     title: "Secure Authentication Using Node.js, JWT and HTTP-Only Cookies",
     category: "backend development and authentication",
     slug: "secure-authentication-nodejs-jwt-http-only-cookies",
-    src: b,
+    src: f,
     alt: "Secure Node.js authentication using JWT and HTTP-only cookies",
   },
   {
@@ -127,7 +133,7 @@ const blog = [
     title: "Essential Web Application Security Practices Every Full-Stack Developer Should Know",
     category: "web application security",
     slug: "essential-web-application-security-practices",
-    src: b,
+    src: g,
     alt: "Full stack web application security and protection practices",
   },
   {
@@ -135,7 +141,7 @@ const blog = [
     title: "Designing Scalable REST APIs with Node.js and Express.js",
     category: "backend development and rest api",
     slug: "designing-scalable-rest-apis-nodejs-expressjs",
-    src: b,
+    src: h,
     alt: "Scalable REST API development using Node.js and Express.js",
   },
 ];
