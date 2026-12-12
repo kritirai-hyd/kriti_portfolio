@@ -1,0 +1,57 @@
+.breadcrumb {
+    text-align: center;
+  width: 100%;
+  background:#f7f7f7;
+  background-position: center;
+  background-repeat: no-repeat;
+    padding: 4rem 2rem 4rem 2rem;
+}
+.breadcrumb {
+    font-size: .9rem;
+    color: #000
+}
+.breadcrumb .title{  padding: 4rem 10px  10px 10px;
+      background: rgb(22 71 246);
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(2px 2px 4px #eee5e566);
+    -webkit-background-clip: text;
+    color: transparent;font-weight: 700;
+}
+.breadcrumb a {
+      background:rgb(22 71 246);
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(2px 2px 4px #eee5e566);
+    -webkit-background-clip: text;
+    text-decoration: none;
+    transition: color .3s ease
+}
+.breadcrumb a:hover {
+    color: #265fda
+}
+.title {
+    font-size: 2.5rem;
+    font-weight: 800;
+    background: #000;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: .5rem;
+}
+.subtitle {
+    color: #000;
+    font-size: 1.1rem;
+    font-weight: 400;
+    max-width: 800px;
+    margin: 20px auto;
+}
+@media only screen and (min-width:320px) and (max-width: 720px) {
+    .title{
+        font-size: 1.5rem;
+    }
+    .subtitle{
+            font-size: 14px;display: -webkit-box;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    -webkit-line-clamp: 2;
+    }
+}

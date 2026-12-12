@@ -1,0 +1,132 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" fill="none" role="img" aria-label="Animated address location pin icon">
+  <!-- Self-contained CSS keyframes for pin bobbing, ground ripple expansion, and beacon pulse -->
+  <style>
+    @keyframes pinFloat {
+      0%, 100% {
+        transform: translateY(0px);
+      }
+      50% {
+        transform: translateY(-7px);
+      }
+    }
+
+    @keyframes groundRipple {
+      0% {
+        transform: scale(0.55);
+        opacity: 0.85;
+      }
+      75% {
+        transform: scale(1.25);
+        opacity: 0;
+      }
+      100% {
+        transform: scale(1.25);
+        opacity: 0;
+      }
+    }
+
+    @keyframes shadowScale {
+      0%, 100% {
+        transform: scale(1);
+        opacity: 0.35;
+      }
+      50% {
+        transform: scale(0.78);
+        opacity: 0.18;
+      }
+    }
+
+    @keyframes innerCorePulse {
+      0%, 100% {
+        transform: scale(1);
+      }
+      50% {
+        transform: scale(1.18);
+      }
+    }
+
+    .pin-marker {
+      transform-box: fill-box;
+      transform-origin: bottom center;
+      animation: pinFloat 2.4s ease-in-out infinite;
+    }
+
+    .ground-ripple-ring {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: groundRipple 2.2s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+    }
+
+    .ground-shadow {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: shadowScale 2.4s ease-in-out infinite;
+    }
+
+    .pin-core-dot {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: innerCorePulse 2s ease-in-out infinite;
+    }
+  </style>
+
+  <!-- Subtle background aura -->
+  <circle cx="64" cy="62" r="46" fill="#f97316" fill-opacity="0.1" />
+
+  <!-- Expanding location ripple on ground plane -->
+  <ellipse
+    class="ground-ripple-ring"
+    cx="64"
+    cy="104"
+    rx="26"
+    ry="8"
+    stroke="#fb923c"
+    stroke-width="2.6"
+  />
+
+  <!-- Ground shadow beneath location pin -->
+  <ellipse
+    class="ground-shadow"
+    cx="64"
+    cy="104"
+    rx="16"
+    ry="5"
+    fill="#9a3412"
+  />
+
+  <!-- Animated map pin group -->
+  <g class="pin-marker">
+    <!-- Outer pin drop body -->
+    <path
+      d="M64 20C45.7746 20 31 34.7746 31 53C31 76.5 64 101 64 101C64 101 97 76.5 97 53C97 34.7746 82.2254 20 64 20Z"
+      fill="#ea580c"
+      stroke="#fed7aa"
+      stroke-width="2.5"
+      stroke-linejoin="round"
+    />
+
+    <!-- Inner highlight facet -->
+    <path
+      d="M64 23C47.4315 23 34 36.4315 34 53C34 73.2 60.6 94.8 64 97.4C64 97.4 64 23 64 23Z"
+      fill="#f97316"
+      opacity="0.65"
+    />
+
+    <!-- Center address cutout circle -->
+    <circle
+      cx="64"
+      cy="52"
+      r="15"
+      fill="#fff7ed"
+    />
+
+    <!-- Pulsing inner location dot -->
+    <circle
+      class="pin-core-dot"
+      cx="64"
+      cy="52"
+      r="6.5"
+      fill="#ea580c"
+    />
+  </g>
+</svg>

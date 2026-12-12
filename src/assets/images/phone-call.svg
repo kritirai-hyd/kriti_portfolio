@@ -1,0 +1,148 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" fill="none" role="img" aria-label="Animated phone call icon">
+  <!-- Self-contained CSS keyframes for ringing handset and expanding call waves -->
+  <style>
+    @keyframes handsetRing {
+      0%, 100% {
+        transform: rotate(0deg) scale(1);
+      }
+      8% {
+        transform: rotate(-14deg) scale(1.03);
+      }
+      16% {
+        transform: rotate(14deg) scale(1.03);
+      }
+      24% {
+        transform: rotate(-12deg) scale(1.03);
+      }
+      32% {
+        transform: rotate(12deg) scale(1.03);
+      }
+      40% {
+        transform: rotate(-6deg) scale(1.01);
+      }
+      48% {
+        transform: rotate(0deg) scale(1);
+      }
+    }
+
+    @keyframes wavePulseInner {
+      0% {
+        transform: scale(0.88);
+        opacity: 0.95;
+      }
+      70% {
+        transform: scale(1.14);
+        opacity: 0;
+      }
+      100% {
+        transform: scale(1.14);
+        opacity: 0;
+      }
+    }
+
+    @keyframes wavePulseOuter {
+      0% {
+        transform: scale(0.85);
+        opacity: 0.7;
+      }
+      20% {
+        transform: scale(0.85);
+        opacity: 0.7;
+      }
+      85% {
+        transform: scale(1.2);
+        opacity: 0;
+      }
+      100% {
+        transform: scale(1.2);
+        opacity: 0;
+      }
+    }
+
+    @keyframes badgeGlow {
+      0%, 100% {
+        transform: scale(1);
+      }
+      50% {
+        transform: scale(1.14);
+      }
+    }
+
+    .call-handset {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: handsetRing 2.2s ease-in-out infinite;
+    }
+
+    .call-wave-inner {
+      transform-box: fill-box;
+      transform-origin: 78px 42px;
+      animation: wavePulseInner 1.8s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+    }
+
+    .call-wave-outer {
+      transform-box: fill-box;
+      transform-origin: 78px 42px;
+      animation: wavePulseOuter 1.8s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+    }
+
+    .call-indicator {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: badgeGlow 1.8s ease-in-out infinite;
+    }
+  </style>
+
+  <!-- Soft circular aura behind the phone icon -->
+  <circle cx="60" cy="68" r="44" fill="#10b981" fill-opacity="0.12" />
+
+  <!-- Expanding signal waves indicating an incoming/active call -->
+  <g stroke-linecap="round">
+    <path
+      class="call-wave-inner"
+      d="M78 36C85.5 39.5 90.5 46.5 91.5 55"
+      stroke="#34d399"
+      stroke-width="3.5"
+    />
+    <path
+      class="call-wave-outer"
+      d="M83 26C95 32 102.5 43.5 104 57"
+      stroke="#6ee7b7"
+      stroke-width="3.2"
+    />
+  </g>
+
+  <!-- Animated telephone handset -->
+  <g class="call-handset">
+    <!-- Handset drop shadow -->
+    <path
+      d="M35.5 34.5C38.2 31.8 42.6 31.8 45.3 34.5L52.8 42C55.2 44.4 55.4 48.2 53.3 50.8L48.6 56.6C47.7 57.7 47.8 59.3 48.8 60.3L67.7 79.2C68.7 80.2 70.3 80.3 71.4 79.4L77.2 74.7C79.8 72.6 83.6 72.8 86 75.2L93.5 82.7C96.2 85.4 96.2 89.8 93.5 92.5L88.8 97.2C85.4 100.6 80.3 101.7 75.8 99.9C64.9 95.5 54.8 88.8 46.5 80.5C38.2 72.2 31.5 62.1 27.1 51.2C25.3 46.7 26.4 41.6 29.8 38.2L35.5 34.5Z"
+      fill="#059669"
+    />
+
+    <!-- Main handset body -->
+    <path
+      d="M34.5 31.5C37.2 28.8 41.6 28.8 44.3 31.5L51.8 39C54.2 41.4 54.4 45.2 52.3 47.8L47.6 53.6C46.7 54.7 46.8 56.3 47.8 57.3L66.7 76.2C67.7 77.2 69.3 77.3 70.4 76.4L76.2 71.7C78.8 69.6 82.6 69.8 85 72.2L92.5 79.7C95.2 82.4 95.2 86.8 92.5 89.5L87.8 94.2C84.4 97.6 79.3 98.7 74.8 96.9C63.9 92.5 53.8 85.8 45.5 77.5C37.2 69.2 30.5 59.1 26.1 48.2C24.3 43.7 25.4 38.6 28.8 35.2L34.5 31.5Z"
+      fill="#10b981"
+    />
+
+    <!-- Subtle highlight along earpiece and mouthpiece -->
+    <path
+      d="M35.5 34L42 40.5"
+      stroke="#a7f3d0"
+      stroke-width="3"
+      stroke-linecap="round"
+    />
+    <path
+      d="M84.5 83L91 89.5"
+      stroke="#a7f3d0"
+      stroke-width="3"
+      stroke-linecap="round"
+    />
+  </g>
+
+  <!-- Active call status dot -->
+  <g class="call-indicator">
+    <circle cx="96" cy="28" r="10" fill="#22c55e" stroke="#ffffff" stroke-width="3" />
+  </g>
+</svg>

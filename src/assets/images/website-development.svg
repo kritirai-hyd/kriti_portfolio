@@ -1,0 +1,150 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240">
+  <defs>
+    <!-- Soft Backdrop Gradient -->
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F0F9FF" />
+      <stop offset="100%" stop-color="#E0F2FE" />
+    </linearGradient>
+
+    <!-- Code Editor Dark Slate Gradient -->
+    <linearGradient id="editorBg" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1E293B" />
+      <stop offset="100%" stop-color="#0F172A" />
+    </linearGradient>
+
+    <!-- Floating Code Badge Gradient -->
+    <linearGradient id="badgeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0284C7" />
+      <stop offset="100%" stop-color="#2563EB" />
+    </linearGradient>
+
+    <!-- UI Preview Card Header Gradient -->
+    <linearGradient id="uiHeaderGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38BDF8" />
+      <stop offset="100%" stop-color="#818CF8" />
+    </linearGradient>
+
+    <!-- Soft Elevation Shadow -->
+    <filter id="cardShadow" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#0F172A" flood-opacity="0.16" />
+    </filter>
+  </defs>
+
+  <style>
+    /* Staggered Code Typing Animation */
+    .code-line {
+      stroke-dasharray: 90;
+      stroke-dashoffset: 90;
+      animation: typeCode 3.6s ease-in-out infinite;
+    }
+    .line-1 { animation-delay: 0s; }
+    .line-2 { animation-delay: 0.25s; }
+    .line-3 { animation-delay: 0.5s; }
+    .line-4 { animation-delay: 0.75s; }
+    .line-5 { animation-delay: 1.0s; }
+    .line-6 { animation-delay: 1.25s; }
+
+    @keyframes typeCode {
+      0% { stroke-dashoffset: 90; opacity: 0; }
+      15% { opacity: 1; }
+      45%, 85% { stroke-dashoffset: 0; opacity: 1; }
+      100% { stroke-dashoffset: 0; opacity: 0; }
+    }
+
+    /* Blinking Terminal Cursor */
+    .cursor-blink {
+      animation: blinkCursor 0.9s steps(2, start) infinite;
+    }
+
+    @keyframes blinkCursor {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0; }
+    }
+
+    /* Floating Code Bracket Badge */
+    .float-badge {
+      animation: floatSlow 3.5s ease-in-out infinite;
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-7px); }
+    }
+
+    /* Subtle Pulse on UI Preview Blocks */
+    .ui-block {
+      animation: pulseBlock 3.6s ease-in-out infinite;
+    }
+    .ui-block-delay {
+      animation: pulseBlock 3.6s ease-in-out 0.6s infinite;
+    }
+
+    @keyframes pulseBlock {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.03); }
+    }
+
+    /* Rotating Gear Accent */
+    .spin-gear {
+      transform-origin: 48px 58px;
+      animation: rotateGear 8s linear infinite;
+    }
+
+    @keyframes rotateGear {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+  </style>
+
+  <!-- Circular Backdrop -->
+  <circle cx="120" cy="120" r="104" fill="url(#bgGrad)" />
+
+  <!-- Decorative Rotating Gear (Top Left) -->
+  <g class="spin-gear" opacity="0.7">
+    <circle cx="48" cy="58" r="10" fill="none" stroke="#38BDF8" stroke-width="3" stroke-dasharray="4 3" />
+    <circle cx="48" cy="58" r="4" fill="#0284C7" />
+  </g>
+
+  <!-- Main Code Editor Window -->
+  <g filter="url(#cardShadow)">
+    <!-- Window Body -->
+    <rect x="34" y="48" width="156" height="128" rx="12" fill="url(#editorBg)" />
+    <!-- Window Top Header -->
+    <path d="M34 60 C34 53.373 39.373 48 46 48 L178 48 C184.627 48 190 53.373 190 60 L190 68 L34 68 Z" fill="#334155" />
+    <!-- Window Control Dots -->
+    <circle cx="48" cy="58" r="3" fill="#F87171" />
+    <circle cx="58" cy="58" r="3" fill="#FBBF24" />
+    <circle cx="68" cy="58" r="3" fill="#34D399" />
+
+    <!-- Line Numbers Gutter -->
+    <line x1="52" y1="76" x2="52" y2="164" stroke="#334155" stroke-width="1.5" />
+
+    <!-- Animated Syntax Highlighted Code Lines -->
+    <line class="code-line line-1" x1="62" y1="84" x2="108" y2="84" stroke="#38BDF8" stroke-width="4" stroke-linecap="round" />
+    <line class="code-line line-2" x1="72" y1="98" x2="136" y2="98" stroke="#A78BFA" stroke-width="4" stroke-linecap="round" />
+    <line class="code-line line-3" x1="72" y1="112" x2="122" y2="112" stroke="#34D399" stroke-width="4" stroke-linecap="round" />
+    <line class="code-line line-4" x1="82" y1="126" x2="144" y2="126" stroke="#FBBF24" stroke-width="4" stroke-linecap="round" />
+    <line class="code-line line-5" x1="72" y1="140" x2="116" y2="140" stroke="#F472B6" stroke-width="4" stroke-linecap="round" />
+    <line class="code-line line-6" x1="62" y1="154" x2="94" y2="154" stroke="#38BDF8" stroke-width="4" stroke-linecap="round" />
+
+    <!-- Blinking Cursor -->
+    <rect class="cursor-blink" x="100" y="150" width="3" height="9" rx="1.5" fill="#F8FAFC" />
+  </g>
+
+  <!-- Overlapping Frontend UI Layout Card (Bottom Right) -->
+  <g filter="url(#cardShadow)">
+    <rect x="116" y="108" width="90" height="82" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5" />
+    <!-- Mini Webpage Hero Banner -->
+    <rect class="ui-block" x="124" y="116" width="74" height="24" rx="5" fill="url(#uiHeaderGrad)" />
+    <!-- Mini Webpage Grid Columns -->
+    <rect class="ui-block-delay" x="124" y="146" width="34" height="34" rx="5" fill="#F1F5F9" />
+    <rect class="ui-block-delay" x="164" y="146" width="34" height="15" rx="4" fill="#E0F2FE" />
+    <rect class="ui-block-delay" x="164" y="165" width="34" height="15" rx="4" fill="#EDE9FE" />
+  </g>
+
+  <!-- Floating </> Code Bracket Badge (Top Right) -->
+  <g class="float-badge" filter="url(#cardShadow)">
+    <rect x="152" y="36" width="54" height="36" rx="10" fill="url(#badgeGrad)" />
+    <text x="179" y="59" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="15" font-weight="800" fill="#FFFFFF" text-anchor="middle" letter-spacing="0.5">&lt;/&gt;</text>
+  </g>
+</svg>
