@@ -1,0 +1,450 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 500" width="100%" height="100%">
+  <defs>
+    <!-- Background Gradient -->
+    <radialGradient id="bgGlow" cx="50%" cy="50%" r="55%">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="100%" stop-color="#ffffff" />
+    </radialGradient>
+
+    <!-- Soft Ground Shadow Gradient -->
+    <radialGradient id="groundShadow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#1e293b" stop-opacity="0.22" />
+      
+      <stop offset="65%" stop-color="#1e293b" stop-opacity="0.08" />
+      <stop offset="100%" stop-color="#1e293b" stop-opacity="0" />
+    </radialGradient>
+
+    <!-- Red Tag Gradients -->
+    <linearGradient id="redTagFace" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f24432" />
+      <stop offset="55%" stop-color="#e33322" />
+      <stop offset="100%" stop-color="#c92416" />
+    </linearGradient>
+
+    <linearGradient id="redTagEdge" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#a81a0e" />
+      <stop offset="100%" stop-color="#871208" />
+    </linearGradient>
+
+    <!-- Yellow String / Loop Gradient -->
+    <linearGradient id="goldString" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffd53d" />
+      <stop offset="50%" stop-color="#f8b71d" />
+      <stop offset="100%" stop-color="#d99108" />
+    </linearGradient>
+
+    <!-- Blue Shopping Bag Gradients -->
+    <linearGradient id="bagFront" x1="15%" y1="0%" x2="85%" y2="100%">
+      <stop offset="0%" stop-color="#3c82e6" />
+      <stop offset="60%" stop-color="#2866c7" />
+      <stop offset="100%" stop-color="#1b4d9e" />
+    </linearGradient>
+
+    <linearGradient id="bagSide" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1a478f" />
+      <stop offset="100%" stop-color="#0f2d61" />
+    </linearGradient>
+
+    <linearGradient id="bagInner" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#123166" />
+      <stop offset="100%" stop-color="#2559ab" />
+    </linearGradient>
+
+    <!-- Gift Box Gradients -->
+    <linearGradient id="boxLeft" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffcf33" />
+      <stop offset="100%" stop-color="#f5b316" />
+    </linearGradient>
+
+    <linearGradient id="boxRight" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f5aa14" />
+      <stop offset="100%" stop-color="#d68504" />
+    </linearGradient>
+
+    <linearGradient id="boxTop" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffe066" />
+      <stop offset="100%" stop-color="#fcc226" />
+    </linearGradient>
+
+    <linearGradient id="ribbonRed" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f04230" />
+      <stop offset="100%" stop-color="#bf2213" />
+    </linearGradient>
+
+    <linearGradient id="ribbonRedDark" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#d62b1a" />
+      <stop offset="100%" stop-color="#9e190c" />
+    </linearGradient>
+
+    <!-- Gold Coin Gradients -->
+    <linearGradient id="coinFace" x1="15%" y1="10%" x2="85%" y2="90%">
+      <stop offset="0%" stop-color="#ffe169" />
+      <stop offset="50%" stop-color="#fcc133" />
+      <stop offset="100%" stop-color="#e59a10" />
+    </linearGradient>
+
+    <linearGradient id="coinRim" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#e3960e" />
+      <stop offset="100%" stop-color="#b87104" />
+    </linearGradient>
+
+    <!-- Subtle Drop Shadows -->
+    <filter id="softShadow" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="8" stdDeviation="6" flood-color="#0f172a" flood-opacity="0.16" />
+    </filter>
+
+    <filter id="tagShadow" x="-20%" y="-15%" width="140%" height="140%">
+      <feDropShadow dx="6" dy="12" stdDeviation="9" flood-color="#0f172a" flood-opacity="0.2" />
+    </filter>
+  </defs>
+
+  <style>
+
+    .tag-title {
+      font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+      font-weight: 900;
+      fill: #ffffff;
+      letter-spacing: -1.5px;
+    }
+    .tag-subtitle {
+      font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+      font-weight: 800;
+      fill: #ffffff;
+      letter-spacing: 1px;
+    }
+
+    /* Keyframe Animations */
+    @keyframes pendulumSwing {
+      0%, 100% {
+        transform: rotate(0deg);
+      }
+      30% {
+        transform: rotate(-2.8deg);
+      }
+      70% {
+        transform: rotate(2.2deg);
+      }
+    }
+
+    @keyframes bagFloat {
+      0%, 100% {
+        transform: translateY(0px);
+      }
+      50% {
+        transform: translateY(-5px);
+      }
+    }
+
+    @keyframes giftBounce {
+      0%, 100% {
+        transform: translateY(0px) scale(1, 1);
+      }
+      45% {
+        transform: translateY(-7px) scale(0.99, 1.02);
+      }
+      55% {
+        transform: translateY(0px) scale(1.02, 0.98);
+      }
+    }
+
+    @keyframes coinBob {
+      0%, 100% {
+        transform: translateY(0px) rotate(0deg);
+      }
+      50% {
+        transform: translateY(-6px) rotate(3deg);
+      }
+    }
+
+    @keyframes sparkPulse1 {
+      0%, 100% {
+        opacity: 0.35;
+        transform: scale(0.85) translate(0px, 0px);
+      }
+      50% {
+        opacity: 1;
+        transform: scale(1.12) translate(-3px, -3px);
+      }
+    }
+
+    @keyframes sparkPulse2 {
+      0%, 100% {
+        opacity: 0.4;
+        transform: scale(0.85) translate(0px, 0px);
+      }
+      50% {
+        opacity: 1;
+        transform: scale(1.15) translate(-4px, 0px);
+      }
+    }
+
+    @keyframes sparkPulse3 {
+      0%, 100% {
+        opacity: 0.35;
+        transform: scale(0.85) translate(0px, 0px);
+      }
+      50% {
+        opacity: 1;
+        transform: scale(1.12) translate(-3px, 3px);
+      }
+    }
+
+    @keyframes shadowBreathe {
+      0%, 100% {
+        transform: scaleX(1);
+        opacity: 0.85;
+      }
+      50% {
+        transform: scaleX(0.94);
+        opacity: 0.65;
+      }
+    }
+
+    /* Animation Classes with Explicit Transform Origins */
+    .anim-tag {
+      transform-origin: 245px 86px;
+      animation: pendulumSwing 4.6s ease-in-out infinite;
+    }
+
+    .anim-bag {
+      transform-origin: 415px 300px;
+      animation: bagFloat 4.2s ease-in-out infinite;
+    }
+
+    .anim-gift {
+      transform-origin: 280px 440px;
+      animation: giftBounce 3.6s ease-in-out infinite;
+    }
+
+    .anim-coin {
+      transform-origin: 400px 405px;
+      animation: coinBob 3.8s ease-in-out 0.6s infinite;
+    }
+
+    .anim-spark-1 {
+      transform-origin: 76px 146px;
+      animation: sparkPulse1 2.2s ease-in-out infinite;
+    }
+
+    .anim-spark-2 {
+      transform-origin: 60px 168px;
+      animation: sparkPulse2 2.2s ease-in-out 0.25s infinite;
+    }
+
+    .anim-spark-3 {
+      transform-origin: 54px 194px;
+      animation: sparkPulse3 2.2s ease-in-out 0.5s infinite;
+    }
+
+    .anim-shadow {
+      transform-origin: 315px 468px;
+      animation: shadowBreathe 4.2s ease-in-out infinite;
+    }
+  </style>
+
+  <!-- Clean Backdrop -->
+  <rect width="600" height="500" fill="url(#bgGlow)" />
+
+  <!-- Ground Contact Shadows -->
+  <g class="anim-shadow">
+    <!-- Bag & Coin Shadow -->
+    <ellipse cx="425" cy="462" rx="125" ry="18" fill="url(#groundShadow)" />
+    <!-- Tag & Gift Shadow -->
+    <ellipse cx="240" cy="466" rx="145" ry="16" fill="url(#groundShadow)" />
+  </g>
+
+  <!-- 1. BLUE SHOPPING BAG (Back-Right Layer) -->
+  <g class="anim-bag" filter="url(#softShadow)">
+    <!-- Back Handle -->
+    <path d="M 384 186 C 384 102, 466 102, 474 192"
+          fill="none" stroke="#0c1933" stroke-width="6.5" stroke-linecap="round" />
+
+    <!-- Bag Interior Rim -->
+    <polygon points="338,182 478,195 516,184 378,172" fill="url(#bagInner)" />
+
+    <!-- Bag Front Face -->
+    <polygon points="338,182 478,195 470,466 318,440" fill="url(#bagFront)" />
+
+    <!-- Subtle Front Fold / Highlight -->
+    <polygon points="338,182 355,184 334,443 318,440" fill="#5296f5" opacity="0.28" />
+
+    <!-- Bag Right Gusset (Side Fold) -->
+    <polygon points="478,195 516,184 532,444 470,466" fill="url(#bagSide)" />
+
+    <!-- Gusset Crease Line -->
+    <polyline points="497,189 502,325 532,444"
+              fill="none" stroke="#0b224a" stroke-width="2" opacity="0.65" />
+
+    <!-- Front Handle -->
+    <path d="M 366 188 C 366 95, 456 95, 456 202"
+          fill="none" stroke="#13264d" stroke-width="7.5" stroke-linecap="round" />
+
+    <!-- Handle Grommet Shadows -->
+    <circle cx="366" cy="188" r="4" fill="#0c1933" />
+    <circle cx="456" cy="202" r="4" fill="#0c1933" />
+  </g>
+
+  <!-- 2. YELLOW LOOP BACK-HALF (Behind Tag) -->
+  <path d="M 244 82 C 254 22, 326 12, 322 66 C 320 82, 308 92, 294 94"
+        fill="none" stroke="#d99108" stroke-width="9" stroke-linecap="round" />
+
+  <!-- 3. RED 30% OFF PRICE TAG (Hero Focal Point) -->
+  <g class="anim-tag" filter="url(#tagShadow)">
+    <!-- Rotated around Eyelet Center (245, 86) -->
+    <g transform="rotate(14, 245, 86)">
+      <!-- 3D Extruded Edge (Right & Bottom Thickness) -->
+      <path d="M 192 52
+               L 292 52
+               Q 304 52 311 61
+               L 354 114
+               Q 361 123 361 135
+               L 361 404
+               Q 361 420 345 420
+               L 155 420
+               Q 139 420 139 404
+               L 139 135
+               Q 139 123 146 114
+               L 189 61
+               Q 196 52 208 52 Z"
+            transform="translate(7, 4)"
+            fill="url(#redTagEdge)" />
+
+      <!-- Main Front Tag Body -->
+      <path d="M 186 50
+               L 294 50
+               Q 306 50 313 59
+               L 354 112
+               Q 361 121 361 133
+               L 361 402
+               Q 361 418 345 418
+               L 145 418
+               Q 129 418 129 402
+               L 129 133
+               Q 129 121 136 112
+               L 177 59
+               Q 184 50 196 50 Z"
+            fill="url(#redTagFace)" />
+
+      <!-- Dashed Stitching Border -->
+      <path d="M 190 61
+               L 290 61
+               Q 299 61 305 68
+               L 343 118
+               Q 349 125 349 135
+               L 349 398
+               Q 349 407 340 407
+               L 150 407
+               Q 141 407 141 398
+               L 141 135
+               Q 141 125 147 118
+               L 185 68
+               Q 191 61 200 61 Z"
+            fill="none"
+            stroke="#ffffff"
+            stroke-width="2"
+            stroke-dasharray="7 5"
+            opacity="0.72" />
+
+      <!-- Eyelet Shadow Ring -->
+      <circle cx="245" cy="87" r="14.5" fill="#9c190e" />
+      <!-- Punched Eyelet Hole -->
+      <circle cx="245" cy="86" r="12" fill="#f5f7fa" />
+
+      <!-- Bold Typography: "30%" -->
+      <text x="232" y="248" text-anchor="middle" font-size="112" class="tag-title">30</text>
+      <text x="315" y="218" text-anchor="middle" font-size="56" class="tag-title">%</text>
+
+      <!-- Bold Typography: "OFF" -->
+      <text x="245" y="346" text-anchor="middle" font-size="84" class="tag-subtitle">OFF</text>
+    </g>
+
+    <!-- Yellow Loop Front-Half (Threading through the eyelet hole) -->
+    <path d="M 243 85 C 234 26, 326 4, 322 66 C 320 79, 312 88, 304 92"
+          fill="none" stroke="url(#goldString)" stroke-width="9" stroke-linecap="round" />
+    <!-- Eyelet Knot Lip -->
+    <path d="M 243 84 C 242 92, 247 96, 252 95"
+          fill="none" stroke="#f8b71d" stroke-width="8" stroke-linecap="round" />
+  </g>
+
+  <!-- 4. YELLOW & RED GIFT BOX (Foreground-Left Layer) -->
+  <g class="anim-gift" filter="url(#softShadow)">
+    <!-- Box Base: Left Face -->
+    <polygon points="222,388 308,402 308,478 222,462" fill="url(#boxLeft)" />
+    <!-- Box Base: Right Face -->
+    <polygon points="308,402 356,386 356,458 308,478" fill="url(#boxRight)" />
+
+    <!-- Vertical Ribbon on Left Face -->
+    <polygon points="258,394 274,396.5 274,471.5 258,468.5" fill="url(#ribbonRed)" />
+    <!-- Vertical Ribbon on Right Face -->
+    <polygon points="326,396 339,391.5 339,465 326,470.5" fill="url(#ribbonRedDark)" />
+
+    <!-- Box Lid Rim Shadow -->
+    <polygon points="222,388 308,402 356,386 356,393 308,409 222,395" fill="#b86e00" opacity="0.45" />
+
+    <!-- Box Lid: Top Diamond Face -->
+    <polygon points="218,372 268,358 360,372 308,388" fill="url(#boxTop)" />
+    <!-- Box Lid: Front-Left Lip -->
+    <polygon points="218,372 308,388 308,402 218,386" fill="url(#boxLeft)" />
+    <!-- Box Lid: Front-Right Lip -->
+    <polygon points="308,388 360,372 360,386 308,402" fill="url(#boxRight)" />
+
+    <!-- Lid Top Cross Ribbons -->
+    <polygon points="242,365 256,361 344,376.5 330,381" fill="url(#ribbonRed)" />
+    <polygon points="282,360 296,362 272,381.5 256,378.5" fill="url(#ribbonRed)" />
+
+    <!-- Lid Lip Ribbon Strips -->
+    <polygon points="256,378.5 272,381.5 272,395.5 256,392.5" fill="url(#ribbonRed)" />
+    <polygon points="330,381 344,376.5 344,390.5 330,395" fill="url(#ribbonRedDark)" />
+
+    <!-- 3D Bow Loops on Top -->
+    <!-- Left Bow Loop -->
+    <path d="M 288 368 C 254 338, 232 356, 256 372 C 268 379, 282 373, 288 368 Z"
+          fill="url(#ribbonRed)" />
+    <path d="M 282 367 C 264 352, 252 360, 265 368 Z"
+          fill="#99160a" />
+
+    <!-- Right Bow Loop -->
+    <path d="M 294 368 C 326 338, 350 356, 326 372 C 314 379, 300 373, 294 368 Z"
+          fill="url(#ribbonRedDark)" />
+    <path d="M 300 367 C 318 352, 330 360, 317 368 Z"
+          fill="#851107" />
+
+    <!-- Bow Tails -->
+    <path d="M 286 371 L 266 385 L 275 388 L 290 374 Z" fill="#d62b1a" />
+    <path d="M 295 371 L 316 385 L 307 388 L 291 374 Z" fill="#b31d0e" />
+
+    <!-- Center Bow Knot -->
+    <rect x="283" y="361" width="15" height="13" rx="5" fill="#f54b38" />
+  </g>
+
+  <!-- 5. GOLDEN PERCENTAGE COIN (Foreground-Right Layer) -->
+  <g class="anim-coin" filter="url(#softShadow)">
+    <!-- 3D Extruded Coin Thickness (Right Rim) -->
+    <ellipse cx="404" cy="404" rx="64" ry="66" fill="url(#coinRim)" />
+
+    <!-- Main Coin Front Face -->
+    <circle cx="397" cy="404" r="64" fill="url(#coinFace)" />
+
+    <!-- Subtle Inner Rim Highlight -->
+    <circle cx="397" cy="404" r="56" fill="none" stroke="#fff3b0" stroke-width="2" opacity="0.6" />
+
+    <!-- White Percentage Symbol (%) -->
+    <!-- Top-Left Circle -->
+    <circle cx="378" cy="385" r="10.5" fill="none" stroke="#ffffff" stroke-width="7.5" />
+    <!-- Diagonal Slash -->
+    <line x1="418" y1="376" x2="376" y2="432"
+          stroke="#ffffff" stroke-width="8.5" stroke-linecap="round" />
+    <!-- Bottom-Right Circle -->
+    <circle cx="416" cy="423" r="10.5" fill="none" stroke="#ffffff" stroke-width="7.5" />
+  </g>
+
+  <!-- 6. ANIMATED ACCENT SPARK RAYS (Top-Left of Tag) -->
+  <g stroke="#f8b71d" stroke-width="6.5" stroke-linecap="round">
+    <!-- Top Ray -->
+    <line x1="68" y1="136" x2="84" y2="156" class="anim-spark-1" />
+    <!-- Middle Ray -->
+    <line x1="48" y1="165" x2="72" y2="172" class="anim-spark-2" />
+    <!-- Bottom Ray -->
+    <line x1="40" y1="198" x2="68" y2="191" class="anim-spark-3" />
+  </g>
+</svg>
