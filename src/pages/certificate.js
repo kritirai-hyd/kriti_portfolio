@@ -1,4 +1,5 @@
-import Certificate from "@/components/sections-components/certificate/Certificate";
+
+  import Certificate from "@/components/sections-components/certificate/Certificate";
 import Head from "next/head";
 
 const pageUrl = "https://www.kritirai.com/certificate";

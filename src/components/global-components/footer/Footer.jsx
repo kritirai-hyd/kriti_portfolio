@@ -9,6 +9,7 @@ import d from "../../../assets/images/x-icon.svg";
 import e from "../../../assets/images/location.svg";
 import f from "../../../assets/images/email.svg";
 import g from "../../../assets/images/hackerrank.png";
+import Link from "next/link";
 const quick = [
 {
     name: "Home", 
@@ -17,22 +18,25 @@ const quick = [
 
 {
 
-  name: "About",  link:"/about"
+  name: "About",  link:"about"
 },
 {
-   name:"Services" ,link:"/services"
+   name:"Services" ,link:"services"
 }
-], useful = [{
+];
+
+const useful = [
+  {
     name: "blogs", 
     link:"blogs"
 },
 
 {
 
-  name: "Contact",  link:"/contact"
+  name: "Contact",  link:"contact"
 },
 {
-   name:"Certificate" ,link:"/certificate"
+   name:"Certificate" ,link:"certificate"
 }];
 const socials = [
   { href: "https://www.linkedin.com/in/dev-kritirai", src: b, size: 20, alt: "LinkedIn" },
@@ -75,8 +79,8 @@ const Footer = () => (
         <a href="/" {...stylex.props(s.logo)}><Image {...stylex.props(s.logo)} style={{ backgroundColor: "#fff", borderRadius: "5px" }} width={40} height={40} src={a} alt="Logo" /></a><br />
         <div {...stylex.props(s.socials)}>{socials.map(({ href, src, size, alt }, i) => <div key={i} {...stylex.props(s.slink)}><a href={href}><Image width={size} height={size} src={src} alt={alt} /></a></div>)}</div>
       </div>
-      <div {...stylex.props(s.services)}><h3 {...stylex.props(s.heading)}>QUICK LINKS</h3><ul {...stylex.props(s.list)}>{quick.map((i) => <li {...stylex.props(s.links)}><a href={`/${i.link}`} {...stylex.props(s.link)}>{i.name}</a></li>)}</ul></div>
-      <div {...stylex.props(s.services)}><h3 {...stylex.props(s.heading)}>SERVICES</h3><ul {...stylex.props(s.list)}>{useful.map((service) => <li {...stylex.props(s.links)}><a href={`/${service.link}`} {...stylex.props(s.link)}>{service.name}</a></li>)}</ul></div>
+      <div {...stylex.props(s.services)}><h3 {...stylex.props(s.heading)}>QUICK LINKS</h3><ul {...stylex.props(s.list)}>{quick.map((i) => <li {...stylex.props(s.links)}><Link href={`./${i.link}`} {...stylex.props(s.link)}>{i.name}</Link></li>)}</ul></div>
+      <div {...stylex.props(s.services)}><h3 {...stylex.props(s.heading)}>SERVICES</h3><ul {...stylex.props(s.list)}>{useful.map((service) => <li {...stylex.props(s.links)}><Link href={`./${service.link}`} {...stylex.props(s.link)}>{service.name}</Link></li>)}</ul></div>
       <div {...stylex.props(s.services)}><h3 {...stylex.props(s.heading)}>CONTACT INFO</h3><ul {...stylex.props(s.us)}><li {...stylex.props(s.details)}><Image width={20} height={20} src={f} alt="Email" /><a href="mailto:kritirai.hyd@gmail.com" {...stylex.props(s.link)}>kritirai.hyd@gmail.com</a></li><li {...stylex.props(s.details)}><Image width={20} height={20} src={e} alt="Location" /><span>Hyderabad, India</span></li></ul></div>
     </div>
     <hr /><br />
