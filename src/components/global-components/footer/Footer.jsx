@@ -9,7 +9,31 @@ import d from "../../../assets/images/x-icon.svg";
 import e from "../../../assets/images/location.svg";
 import f from "../../../assets/images/email.svg";
 import g from "../../../assets/images/hackerrank.png";
-const quick = ["Home", "About Me", "Services"], useful = ["Portfolio", "Blog", "Contact"];
+const quick = [
+{
+    name: "Home", 
+    link:"/"
+},
+
+{
+
+  name: "About",  link:"/about"
+},
+{
+   name:"Services" ,link:"/services"
+}
+], useful = [{
+    name: "blogs", 
+    link:"blogs"
+},
+
+{
+
+  name: "Contact",  link:"/contact"
+},
+{
+   name:"Certificate" ,link:"/certificate"
+}];
 const socials = [
   { href: "https://www.linkedin.com/in/dev-kritirai", src: b, size: 20, alt: "LinkedIn" },
   { href: "https://www.hackerrank.com/profile/kritirai_hyd", src: c, size: 20, alt: "HackerRank" },
@@ -34,7 +58,7 @@ const s = stylex.create({
   list: { listStyle: "none", padding: 0, margin: 0 },
   links: { marginBottom: 5, color: "#fff", fontSize: "0.85rem", lineHeight: 1.3, whiteSpace: "nowrap", borderRadius: 5, overflowWrap: "anywhere", "@media (max-width: 768px)": { fontSize: 11 }, "@media (max-width: 480px)": { fontSize: 10 } },
   slink: { width: "28px", height: "28px", display: "flex", justifyContent: "center", alignItems: "center", color: "#fff", backgroundColor: "#fff", fontSize: "0.85rem", lineHeight: 1.3, whiteSpace: "nowrap", borderRadius: 5, overflowWrap: "anywhere", "@media (max-width: 768px)": { fontSize: 11 }, "@media (max-width: 480px)": { fontSize: 10 } },
-  link: { color: "inherit", textDecoration: "none", ":hover": { color: "rgb(22 71 246)" } },
+  link: { color: "inherit", textDecoration: "none", ":hover": { color: "rgb(201, 255, 150)" } },
   us: { listStyle: "none", padding: 0, margin: 0 },
   details: { display: "flex", alignItems: "flex-start", gap: 8, marginBottom: 5, color: "#fff", fontSize: "0.85rem", lineHeight: 1.3, whiteSpace: "nowrap" },
   copyright: { textAlign: "center", color: "#ffffff", fontSize: 12, paddingBottom: 2, "@media (max-width: 480px)": { paddingTop: 3 } },
@@ -51,12 +75,12 @@ const Footer = () => (
         <a href="/" {...stylex.props(s.logo)}><Image {...stylex.props(s.logo)} style={{ backgroundColor: "#fff", borderRadius: "5px" }} width={40} height={40} src={a} alt="Logo" /></a><br />
         <div {...stylex.props(s.socials)}>{socials.map(({ href, src, size, alt }, i) => <div key={i} {...stylex.props(s.slink)}><a href={href}><Image width={size} height={size} src={src} alt={alt} /></a></div>)}</div>
       </div>
-      <div {...stylex.props(s.services)}><h3 {...stylex.props(s.heading)}>QUICK LINKS</h3><ul {...stylex.props(s.list)}>{quick.map((link) => <li key={link} {...stylex.props(s.links)}><a href={`/${link.toLowerCase().replaceAll(" ", "-")}`} {...stylex.props(s.link)}>{link}</a></li>)}</ul></div>
-      <div {...stylex.props(s.services)}><h3 {...stylex.props(s.heading)}>SERVICES</h3><ul {...stylex.props(s.list)}>{useful.map((service) => <li key={service} {...stylex.props(s.links)}><a href={`/${service.toLowerCase().replaceAll(" ", "-")}`} {...stylex.props(s.link)}>{service}</a></li>)}</ul></div>
+      <div {...stylex.props(s.services)}><h3 {...stylex.props(s.heading)}>QUICK LINKS</h3><ul {...stylex.props(s.list)}>{quick.map((i) => <li {...stylex.props(s.links)}><a href={`/${i.link}`} {...stylex.props(s.link)}>{i.name}</a></li>)}</ul></div>
+      <div {...stylex.props(s.services)}><h3 {...stylex.props(s.heading)}>SERVICES</h3><ul {...stylex.props(s.list)}>{useful.map((service) => <li {...stylex.props(s.links)}><a href={`/${service.link}`} {...stylex.props(s.link)}>{service.name}</a></li>)}</ul></div>
       <div {...stylex.props(s.services)}><h3 {...stylex.props(s.heading)}>CONTACT INFO</h3><ul {...stylex.props(s.us)}><li {...stylex.props(s.details)}><Image width={20} height={20} src={f} alt="Email" /><a href="mailto:kritirai.hyd@gmail.com" {...stylex.props(s.link)}>kritirai.hyd@gmail.com</a></li><li {...stylex.props(s.details)}><Image width={20} height={20} src={e} alt="Location" /><span>Hyderabad, India</span></li></ul></div>
     </div>
     <hr /><br />
-    <div {...stylex.props(s.copyright)}>© {new Date().getFullYear()} kritirai.com. All rights reserved.</div>
+    <div {...stylex.props(s.copyright)}><div>© {new Date().getFullYear()} kritirai.com. All rights reserved.</div><div>Sitemap</div></div>
   </div></footer>
 );
 export default Footer;

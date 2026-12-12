@@ -21,15 +21,15 @@ const styles = stylex.create({
   actions: { margin: "20px auto", display: "flex", alignItems: "center", justifyContent: "center" },
 });
 const items = [
-  { id: "responsive", src: a, alt: "Responsive web design certificate" },
-  { id: "frontend", src: c, alt: "Frontend developer certificate" },
-  { id: "fullstack", src: b, alt: "Full-stack developer Node.js certificate" },
+  { id: "responsive", src: a, alt: "Full-stack developer Node.js certificate",  link:"https://verify.w3schools.com/1ROXP4ZZ1C" },
+  { id: "frontend", src: c, alt: "Frontend developer certificate", link:"https://accounts.skilljar.com/accounts/profile/rst126clzdyy?d=rst126clzdyy&next=%2Fpath%2Fpostman-api-fundamentals-student-expert" },
+  { id: "fullstack", src: b, alt: "Responsive web design certificate",  link:"https://www.freecodecamp.org/certification/fcc0eff59a2-6ba3-4acc-923c-f68ff0f8c431/responsive-web-design"},
 ];
 const Certificate = () => (
   <section aria-labelledby="cert-heading" {...stylex.props(styles.container)}>
     <header id="cert-heading"><Heading heading="Featured Projects" para="Explore some of the projects I've built, combining creative ideas, modern technologies, and clean development practices to create meaningful digital experiences." /></header>
     <div {...stylex.props(styles.certificate)}>
-      {items.map(({ id, src, alt }) => <figure key={id} style={{ margin: 0, boxShadow:"rgba(0, 0, 0, 0.24) 0px 3px 8px",borderRadius:"8px" }}><Image src={src} alt={alt} {...stylex.props(styles.image)} /></figure>)}
+      {items.map(({ id, src, link,alt }) => <figure key={id} style={{ margin: 0, boxShadow:"rgba(0, 0, 0, 0.24) 0px 3px 8px",borderRadius:"8px" }}><Link href={`${link}`}><Image src={src} alt={alt} {...stylex.props(styles.image)} /></Link></figure>)}
     </div>
     <footer {...stylex.props(styles.actions)}><Link href="/certificate"><Button clr="view">View More Certificate <ChevronRight size={18} /></Button></Link></footer>
   </section>
