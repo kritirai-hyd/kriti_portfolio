@@ -2,8 +2,6 @@
 const nextConfig = {
   trailingSlash: true,
   output: "export",
-  basePath: "/kriti_portfolio",
-  assetPrefix: "/kriti_portfolio/",
   reactStrictMode: true,
   images: {
     unoptimized: true,
