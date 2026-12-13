@@ -11,7 +11,7 @@
     bg: "#ffffff",
     description:
       "Transform your ideas into powerful digital experiences. I build modern, responsive and high-performance websites designed to engage visitors, represent your brand and support business growth.",
-    features: [
+    servicess: [
       "Business & Corporate Website Development",
       "Personal Portfolio & Landing Pages",
       "E-commerce & Web Applications",
@@ -29,7 +29,7 @@
     bg: "#1845ad",
     description:
       "Create intuitive and engaging mobile experiences with user-friendly interfaces, seamless API integrations and reliable backend functionality to help your application connect with users.",
-    features: [
+    servicess: [
       "Mobile Application UI Development",
       "Responsive Mobile-First Experiences",
       "REST API Integration",
@@ -47,7 +47,7 @@
     bg: "#ffffff",
     description:
       "Take your website live with reliable deployment and performance optimization. Improve discoverability, technical SEO and search visibility to help potential customers find your business online.",
-    features: [
+    servicess: [
       "Website Hosting & Deployment",
       "Vercel Deployment & Configuration",
       "Domain & SSL Setup",

@@ -4,8 +4,8 @@
     [
       "@stylexjs/babel-plugin",
       {
-        "dev": true,
-        "runtimeInjection": true
+        "dev": false,
+        "runtimeInjection": false
       }
     ]
   ]

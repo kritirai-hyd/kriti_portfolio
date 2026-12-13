@@ -2,6 +2,7 @@ import React from "react";
 import * as stylex from "@stylexjs/stylex";
 import { SquareArrowUpRightEnter } from "lucide-react";
 import Image from "next/image";
+import Link from "next/link";
 import a from "../../../assets/images/logo.png";
 import b from "../../../assets/images/github.svg";
 import c from "../../../assets/images/linkedin.svg";
@@ -9,40 +10,13 @@ import d from "../../../assets/images/x-icon.svg";
 import e from "../../../assets/images/location.svg";
 import f from "../../../assets/images/email.svg";
 import g from "../../../assets/images/hackerrank.png";
-import Link from "next/link";
-const quick = [
-{
-    name: "Home", 
-    link:"/"
-},
-
-{
-
-  name: "About",  link:"about"
-},
-{
-   name:"Services" ,link:"services"
-}
-];
-
-const useful = [
-  {
-    name: "blogs", 
-    link:"blogs"
-},
-
-{
-
-  name: "Contact",  link:"contact"
-},
-{
-   name:"Certificate" ,link:"certificate"
-}];
+const quick = [{ name: "Home", link: "/" }, { name: "About", link: "about" }, { name: "Services", link: "services" }];
+const useful = [{ name: "blogs", link: "blogs" }, { name: "Contact", link: "contact" }, { name: "Certificate", link: "certificate" }];
 const socials = [
-  { href: "https://www.linkedin.com/in/dev-kritirai", src: b, size: 20, alt: "LinkedIn" },
-  { href: "https://www.hackerrank.com/profile/kritirai_hyd", src: c, size: 20, alt: "HackerRank" },
-  { href: "https://www.hackerrank.com/profile/kritirai_hyd", src: g, size: 30, alt: "HackerRank profile" },
-  { href: "https://www.facebook.com/dev.kriti", src: d, size: 20, alt: "Social profile" },
+  { href: "https://www.linkedin.com/in/dev-kritirai", src: b, size: 20, alt: "Full Stack Developer" },
+  { href: "https://www.hackerrank.com/profile/kritirai_hyd", src: c, size: 20, alt: "Full Stack Developer in india" },
+  { href: "https://www.hackerrank.com/profile/kritirai_hyd", src: g, size: 30, alt: "Fullstack Developer" },
+  { href: "https://www.facebook.com/dev.kriti", src: d, size: 20, alt: "Full Stack Web Developer" },
 ];
 const s = stylex.create({
   footer: { width: "100%", padding: "32px 30px 15px", backgroundColor: "rgb(22 71 246)", color: "#25252d", boxSizing: "border-box", "@media (max-width: 768px)": { padding: 16 }, "@media (max-width: 480px)": { padding: 12 } },
@@ -67,6 +41,12 @@ const s = stylex.create({
   details: { display: "flex", alignItems: "flex-start", gap: 8, marginBottom: 5, color: "#fff", fontSize: "0.85rem", lineHeight: 1.3, whiteSpace: "nowrap" },
   copyright: { textAlign: "center", color: "#ffffff", fontSize: 12, paddingBottom: 2, "@media (max-width: 480px)": { paddingTop: 3 } },
 });
+const Nav = (title, items) => (
+  <div {...stylex.props(s.services)}>
+    <h3 {...stylex.props(s.heading)}>{title}</h3>
+    <ul {...stylex.props(s.list)}>{items.map((item) => <li key={item.link} {...stylex.props(s.links)}><Link href={`./${item.link}`} {...stylex.props(s.link)}>{item.name}</Link></li>)}</ul>
+  </div>
+);
 const Footer = () => (
   <footer {...stylex.props(s.footer)}><div {...stylex.props(s.container)}>
     <div {...stylex.props(s.contact)}>
@@ -79,12 +59,18 @@ const Footer = () => (
         <a href="/" {...stylex.props(s.logo)}><Image {...stylex.props(s.logo)} style={{ backgroundColor: "#fff", borderRadius: "5px" }} width={40} height={40} src={a} alt="Logo" /></a><br />
         <div {...stylex.props(s.socials)}>{socials.map(({ href, src, size, alt }, i) => <div key={i} {...stylex.props(s.slink)}><a href={href}><Image width={size} height={size} src={src} alt={alt} /></a></div>)}</div>
       </div>
-      <div {...stylex.props(s.services)}><h3 {...stylex.props(s.heading)}>QUICK LINKS</h3><ul {...stylex.props(s.list)}>{quick.map((i) => <li {...stylex.props(s.links)}><Link href={`./${i.link}`} {...stylex.props(s.link)}>{i.name}</Link></li>)}</ul></div>
-      <div {...stylex.props(s.services)}><h3 {...stylex.props(s.heading)}>SERVICES</h3><ul {...stylex.props(s.list)}>{useful.map((service) => <li {...stylex.props(s.links)}><Link href={`./${service.link}`} {...stylex.props(s.link)}>{service.name}</Link></li>)}</ul></div>
-      <div {...stylex.props(s.services)}><h3 {...stylex.props(s.heading)}>CONTACT INFO</h3><ul {...stylex.props(s.us)}><li {...stylex.props(s.details)}><Image width={20} height={20} src={f} alt="Email" /><a href="mailto:kritirai.hyd@gmail.com" {...stylex.props(s.link)}>kritirai.hyd@gmail.com</a></li><li {...stylex.props(s.details)}><Image width={20} height={20} src={e} alt="Location" /><span>Hyderabad, India</span></li></ul></div>
+      {Nav("QUICK LINKS", quick)}
+      {Nav("SERVICES", useful)}
+      <div {...stylex.props(s.services)}>
+        <h3 {...stylex.props(s.heading)}>CONTACT INFO</h3>
+        <ul {...stylex.props(s.us)}>
+          <li {...stylex.props(s.details)}><Image width={20} height={20} src={f} alt="Email" /><a href="mailto:kritirai.hyd@gmail.com" {...stylex.props(s.link)}>kritirai.hyd@gmail.com</a></li>
+          <li {...stylex.props(s.details)}><Image width={20} height={20} src={e} alt="Location" /><span>Hyderabad, India</span></li>
+        </ul>
+      </div>
     </div>
     <hr /><br />
-    <div {...stylex.props(s.copyright)}><div>© {new Date().getFullYear()} kritirai.com. All rights reserved.</div><div>Sitemap</div></div>
+    <div {...stylex.props(s.copyright)}><div>© {new Date().getFullYear()} kritirai.com. All rights reserved.</div><div><Link href="https://www.kritirai.com/sitemap.xml">Sitemap</Link></div><div><Link href="https://www.kritirai.com/llms.txt">llms.txt</Link></div></div>
   </div></footer>
 );
 export default Footer;
